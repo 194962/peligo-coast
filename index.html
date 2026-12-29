@@ -613,6 +613,64 @@ header #cloudStatus{grid-column:2;margin:0;line-height:1.6;font-size:12px}
  #status{font-size:12px}
  #presets button{font-size:12px}
 }
+
+/* Day review uses the same slots as the diary. */
+#overviewCard{background:#eff6ef;border-radius:16px}
+#overviewCard #stats{margin:0}
+#openRecap,#journal #diaryRecap{display:flex;width:100%;align-items:center;text-align:left;border:0;box-shadow:none;background:#eff6ef;color:#195a49;font-weight:650;gap:6px;padding:10px 13px;min-height:42px;font-size:13px}
+#openRecap{border-top:1px solid #dae8dc;border-radius:0 0 16px 16px}
+#openRecap small{margin-left:auto;font-weight:500;color:#4e7164;font-size:12px}
+#openRecap:after,#diaryRecap:after,.recapRow:after{content:'›';font:22px/1 Arial;color:#487768}
+#journal #diaryRecap{padding:0 11px 0 0;border-radius:12px}
+#diaryRecap #dayFocus{background:transparent;padding-right:0;flex:1}
+#diaryRecap #recapLabel{white-space:nowrap;font-size:12px}
+#recap{color:var(--ink);padding:0;width:min(92vw,490px);max-height:90vh;max-height:90dvh;margin:auto;overflow:auto;font-variant-numeric:tabular-nums;overscroll-behavior:contain}
+#recap::backdrop{background:#092f295e;backdrop-filter:blur(4px)}
+#recap .recapHead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#recap>.recapHead{position:sticky;top:0;z-index:1;padding:19px 22px 14px;background:white;border-bottom:1px solid #eef3ef}
+#recap h2{font-size:21px;margin:0 0 2px}
+#recap h3{font-size:16px;margin:0}
+#recapClose{font:21px Arial;padding:0;min-width:38px;height:38px;color:#45645a;background:#f4f7f3}
+.recapBody{padding:16px 22px 20px}
+#breakdown{background:linear-gradient(125deg,#e7f4ed,#f4f6ea);padding:13px 16px;border-radius:17px}
+#recorded{font-size:17px;font-weight:700;line-height:1.35}
+#recapRefresh,#missing{padding:6px 10px;min-height:36px;border-radius:11px;font-size:12px;color:#305d50;background:#fff;border:1px solid #dce7de;white-space:nowrap}
+#missing[aria-pressed=true]{color:white;background:var(--pine)}
+#recapBar{display:flex;height:11px;overflow:hidden;border-radius:7px;margin:12px 0 14px;background:#dbe8de;gap:2px}
+#recapKey{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px;font-size:13px}
+#recapKey span{display:flex;align-items:center;gap:6px}
+#recapKey span:before{content:'';background:var(--mark);height:8px;width:8px;border-radius:50%;flex-shrink:0}
+#recapKey span b{display:inline;font-size:13px;line-height:1.5;white-space:nowrap;font-weight:650;margin-left:auto;letter-spacing:-.025em}
+#bestTask{display:flex;align-items:center;gap:8px;border-top:1px solid #d4e4d7;padding-top:12px;margin-top:13px;font-size:13px}
+#bestLabel{color:#466a59;white-space:nowrap}
+#bestName{font-size:14px;letter-spacing:normal;line-height:1.5;overflow-wrap:anywhere;flex:1}
+#bestTime{font-weight:600}
+#splitHint{display:block;margin:8px 2px 16px;font-size:12px;line-height:1.6}
+#recapSlots{margin-top:8px}
+#recapSlots .recapRow{display:grid;width:100%;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 8px;text-align:left;align-items:center;box-shadow:none;border-radius:0;background:white;border:0;border-bottom:1px solid #e9eee8;padding:13px 2px;font-size:14px;min-height:55px}
+#recapSlots .recapRow:after{grid-column:3;grid-row:1/3;font-size:19px}
+#recapSlots .recapRow strong{font-size:14px;letter-spacing:normal;line-height:1.45}
+.recapRow em{font-style:normal;color:#456859;background:#eef6ee;font-size:12px;font-weight:550;padding:3px 8px;border-radius:9px}
+.recapRow em.blank{color:#92431c;background:#fff1e3}
+.recapRow small,.recapRow .recapText{grid-column:1/3;font-size:12px;font-weight:450;color:#536e64;line-height:1.6;overflow-wrap:anywhere}
+.recapRow .recapText{font-size:14px;color:#173d36;font-weight:550}
+#recapHint{font-size:13px;line-height:1.6;color:#536e64;margin:14px 0 0}
+#recapHint:empty{display:none}
+@media(hover:hover){#openRecap:hover,#journal #diaryRecap:hover,#recapSlots .recapRow:hover{background:#e4f1e7}}
+@media(max-width:440px){
+ #recap{width:100%;max-width:100%;max-height:93vh;max-height:93dvh;margin:auto 0 0;border-radius:24px 24px 0 0}
+ #recap>.recapHead{padding:16px}
+ .recapBody{padding:12px 16px calc(18px + env(safe-area-inset-bottom))}
+ #recapKey,#recapKey span b{font-size:12px}
+ #recapKey span{gap:4px}
+ #breakdown{padding:13px}
+ #recorded{font-size:16px}
+}
+@media(max-width:375px){
+ #recapKey{grid-template-columns:1fr;gap:4px}
+ #diaryRecap #dayFocus{font-size:12px}
+ #bestTask{font-size:12px}
+}
 </style>
 <p role="status" id="backupMsg"></p>
 <nav id="tabs"><button id="timerTab"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 9v4l3 2M10 1h4m4 5 2-2"/></svg><span id="timerLabel"></span></button><button id="diaryTab"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4a2 2 0 0 1 2-2h14v20H6a2 2 0 0 1-2-2zm0 16a2 2 0 0 1 2-2h14M9 2v16m3-11h5m-5 4h3"/></svg><span id="diaryLabel"></span></button><button id="mini" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="2.5" width="18" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="8" y="9" width="9" height="6" rx="1.5" fill="currentColor"/></svg><span id="miniText"></span></button></nav>
@@ -624,7 +682,7 @@ header #cloudStatus{grid-column:2;margin:0;line-height:1.6;font-size:12px}
  <div class="calendarBar"><button id="monthPrev">‹</button><strong id="monthTitle" aria-live="polite"></strong><button id="monthNext">›</button></div>
  <div id="monthNames" aria-hidden="true"></div><div id="monthDays"></div>
  <div class="calendarKey"><span><span class="flowMark"></span><span id="flowLegend"></span></span><span><span class="noteMark"></span><span id="noteLegend"></span></span><button id="monthNow"></button></div>
-</dialog><div id="dayFocus"></div><div id="strip"></div><div class="row spread"><small id="progress"></small><button id="jumpTimer" class="tiny" hidden></button></div><div id="daily" class="muted"></div>
+</dialog><button id="diaryRecap" aria-haspopup="dialog"><span id="dayFocus"></span><span id="recapLabel"></span></button><div id="strip"></div><div class="row spread"><small id="progress"></small><button id="jumpTimer" class="tiny" hidden></button></div><div id="daily" class="muted"></div>
 <div class="row journalExport" style="margin-top:14px"><button id="exportJ" class="grow"></button><button id="exportAll" class="grow"></button></div></section>
 <section><div class="row spread"><h2 id="rangeTitle"></h2><small id="saved" role="status"></small></div>
 <div id="notePreview" hidden role="group" aria-labelledby="noteTitle">
@@ -653,7 +711,8 @@ header #cloudStatus{grid-column:2;margin:0;line-height:1.6;font-size:12px}
 </div>
 <details id="meta"><summary id="more"></summary><div class="row" style="margin-top:10px"><input id="goal" maxlength="40" list="goals"><datalist id="goals"></datalist><input id="project" maxlength="40" list="projects"><datalist id="projects"></datalist></div></details></div>
 <div id="active"></div><div class="actions" id="controls"></div><p id="msg" role="status"></p></div></section>
-<aside><div class="row spread"><h2 id="daylabel"></h2><input type="date" id="date"></div><div class="stat" id="stats"></div><div id="week" role="group" aria-labelledby="weekTotal">
+<aside><div class="row spread"><h2 id="daylabel"></h2><input type="date" id="date"></div><div id="overviewCard"><div class="stat" id="stats"></div>
+<button id="openRecap" aria-haspopup="dialog"><svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l7 5M12 12H3"/></svg><span id="recapCaption"></span><small id="recapLink"></small></button></div><div id="week" role="group" aria-labelledby="weekTotal">
  <div id="weekHead"><span id="weekTotal"><span id="weekCaption"></span><b id="weekDuration"></b></span><div class="weekNav"><button id="backToday"></button><button id="weekPrev">‹</button><button id="weekNext">›</button></div></div>
  <div id="weekDays"></div>
 </div>
@@ -661,7 +720,19 @@ header #cloudStatus{grid-column:2;margin:0;line-height:1.6;font-size:12px}
 <div class="ledger good"><div class="row spread"><h3 id="validTitle"></h3><b id="validTotal"></b></div><div class="entries" id="validList"></div></div>
 <div class="ledger paused"><div class="row spread"><h3 id="pauseTitle"></h3><b id="pauseTotal"></b></div><div class="entries" id="pauseList"></div></div>
 <details id="extras"><summary id="extraTitle"></summary><div class="entries" id="extraList"></div></details>
-<small id="ledgerNote"></small></div><div id="exports" class="row"><button id="classified"></button><button id="one"></button><button id="all"></button></div><small id="csvHint"></small></aside></article><footer id="foot"></footer></main>
+<small id="ledgerNote"></small></div><div id="exports" class="row"><button id="classified"></button><button id="one"></button><button id="all"></button></div><small id="csvHint"></small></aside></article><dialog id="recap" aria-labelledby="recapTitle">
+ <div class="recapHead"><div><h2 id="recapTitle"></h2><small id="recapDate"></small></div><button id="recapClose">×</button></div>
+ <div class="recapBody">
+  <div id="breakdown">
+   <div class="recapHead"><span id="recorded"></span><button id="recapRefresh"></button></div>
+   <div id="recapBar" aria-hidden="true"></div><div id="recapKey"></div>
+   <div id="bestTask"><span id="bestLabel"></span><strong id="bestName"></strong><span id="bestTime"></span></div>
+  </div>
+  <small id="splitHint"></small>
+  <div class="recapHead"><h3 id="slotsTitle"></h3><button id="missing" aria-pressed="false" aria-controls="recapSlots"></button></div>
+  <div id="recapSlots"></div><p id="recapHint" role="status"></p>
+ </div>
+</dialog><footer id="foot"></footer></main>
 <dialog id="dlg"><h2 id="heading"></h2><p id="hint" class="muted"></p><div id="chips" class="chips"></div><input id="other" maxlength="60"><div class="actions"><button id="cancel"></button><button id="ok" class="primary"></button></div></dialog>
 <dialog id="floatBox" aria-labelledby="floatLabel">
 <div id="clockFace"><div class="row spread"><span id="floatLabel"></span><button id="floatClose"></button></div>
@@ -673,11 +744,11 @@ header #cloudStatus{grid-column:2;margin:0;line-height:1.6;font-size:12px}
 <!-- web only -->
 <dialog id="apkBox" aria-labelledby="apkTitle">
 <div class="row spread"><h2 id="apkTitle">Peligo · Android</h2><button id="apkClose" aria-label="关闭">×</button></div>
-<div id="apkVersion">v1.14.0　·　Android 8.0+　·　85 KB</div>
+<div id="apkVersion">v1.15.0　·　Android 8.0+　·　89 KB</div>
 <p id="apkDesc"></p>
-<a class="primary" id="apkLink" download="Peligo-1.14.0.apk" href="./Peligo-1.14.0.apk"></a>
+<a class="primary" id="apkLink" download="Peligo-1.15.0.apk" href="./Peligo-1.15.0.apk"></a>
 <p id="apkHelp" class="muted"></p><p class="highlight" id="apkTransfer"></p>
-<details><summary>SHA-256</summary><code>d99abd99f3f37f88ffa3e0012e6e742c6f26e93626e0a9b9d77673e83ae82a94</code></details>
+<details><summary>SHA-256</summary><code>8288e28878c7d55385de266638d19d273d4a86351f1047c690fa0186b055e0c6</code></details>
 </dialog>
 <!-- end web -->
 <noscript>请启用 JavaScript / JavaScript를 켜주세요.</noscript>
@@ -712,7 +783,7 @@ for(const id of ['language','lang']){
  b.onclick=()=>{installer.showModal();installer.scrollTop=0}
  wrap.className='row';lang.before(wrap);wrap.append(b,lang)
 }
-el('apkDesc').textContent=L('新增常用时长、预计结束时间和每周专注图。点按日期查看当日流水，日记月历标出有计时或手写记录的日子。悬浮条需另行授权，云同步需要联网。','시간 바로 선택, 종료 예정 시간, 주간 집중 그래프를 추가했습니다. 일기 달력에서 타이머 기록과 메모가 있는 날을 확인하세요. 동기화에 인터넷이 필요합니다.')
+el('apkDesc').textContent=L('新增今日回顾。查看当天时间分配、专注最多的事项，筛选可补记时段并跳转到日记。悬浮条需另行授权，云同步需要联网。','오늘 돌아보기에서 시간 분포와 가장 오래 집중한 일을 확인하고, 메모가 없는 구간을 골라 일기를 작성하세요. 동기화에 인터넷이 필요합니다.')
 el('apkLink').textContent=L('↓ 下载安卓安装包','↓ Android APK 다운로드')
 el('apkClose').setAttribute('aria-label',L('关闭','닫기'))
 el('apkClose').onclick=()=>installer.close()
@@ -769,6 +840,8 @@ window.openTimerPage=()=>{
  activity()
  if(locking)return
  if(miniMode==='live')leaveMini()
+ if(el('recap').open)el('recap').close()
+ if(el('monthBox').open)el('monthBox').close()
  el('timerTab').click()
  if(el('journal').hidden)el('tabs').scrollIntoView?.({block:'start'})
 }
@@ -1395,6 +1468,7 @@ async function lock(auto=false){
  if(!auto){forgetDevice();if(native)native.forgetLogin()}
  document.body.className='locked';el('privateApp').hidden=true
  if(el('dlg').open)el('dlg').close()
+ if(el('recap').open)el('recap').close()
  if(el('monthBox').open)el('monthBox').close()
  if(auto&&face?.running){
   // Drop all session listeners, timers, inputs and decrypted records. Keep only the anonymous clock.
@@ -1889,6 +1963,7 @@ function render(){
  }
  historyView();refreshMini();tick()
  if(diaryReady&&!$('journal').hidden)refreshJournal(true)
+ if(diaryReady&&recap.open)$('recapRefresh').click()
 }
 function range(){const a=midnightOf($('date').value);return [a,a+86400000]}
 function sliceDay(rows){
@@ -1917,6 +1992,7 @@ function historyView(){
  const [a,b]=range(),stamp=v=>(v<a||v>=b?day(v)+' ':'')+hms(v)
  const total=items=>items.reduce((n,r)=>n+r.ms,0)
  base={f:total(valid),i:total(pauses),n:pauses.length,open:null}
+ txt('recapCaption',$('date').value===day(t)?T('今日回顾','오늘 돌아보기'):T('当日回顾','하루 돌아보기'))
  txt('daylabel',$('date').value===day(t)?T('今日概览','오늘 요약'):T('当日概览','일일 요약'))
  txt('count',s.run&&follow?T('当前任务待结算','현재 작업 진행 중'):T('已完成 ','완료 ')+valid.length+T(' 次','건'))
  txt('validTitle',ledgerNames[0]+' · '+valid.length)
@@ -2422,14 +2498,112 @@ for(const [id,n] of [['monthPrev',-1],['monthNext',1]])$(id).onclick=()=>{
 }
 $('monthClose').onclick=()=>monthBox.close()
 $('monthNow').onclick=()=>{monthBox.close();showNow()}
-function pageJ(open,date){
+// A read-only snapshot. Use the diary's civil-day split, not the completion date of the ledger.
+const recap=$('recap')
+const recapGroups=[
+ ['valid',T('有效专注','유효 집중'),'#23715a'],['I',T('暂停','정지'),'#d7793f'],
+ ['B',T('休息','휴식'),'#4a839f'],['pending',T('待结算','진행 중'),'#9a852f'],
+ ['incomplete',T('未完成','미완료'),'#859193']
+]
+function recapData(d,t){
+ const slots=[],tasks=new Map(),sum={valid:0,I:0,B:0,pending:0,incomplete:0}
+ for(const h of slotsJ){
+  const o=overlapJ(d,h,t),note=readJ(d,h),written=!!hasJ(note)
+  const current=d===day(t)&&h===slotHour(t)
+  if(!o.rows.length&&!written&&!current)continue
+  const names=new Set()
+  for(const row of o.rows){
+   const name=row.original||row.name
+   if(name)names.add(name)
+   if(row.kind==='F'&&row.category===ledgerNames[0]&&row.end>row.start){
+    tasks.set(name,(tasks.get(name)||0)+row.end-row.start)
+   }
+  }
+  for(const [key] of recapGroups)sum[key]+=o[key]
+  slots.push({h,o,current,written,summary:brief(note),names:[...names],missing:!written&&(o.valid+o.incomplete)>0})
+ }
+ const best=[...tasks].sort((a,b)=>b[1]-a[1])[0]
+ return {slots,best,sum,total:Object.values(sum).reduce((a,b)=>a+b,0)}
+}
+function reviewSlot(d,h){
+ if(unsaved||failed||$('newTag').value.trim()){
+  txt('recapHint',unsaved||failed?T('日记尚未保存，请先关闭回顾并重试保存。','일기를 먼저 저장해 주세요.'):T('请先关闭回顾，添加或清空正在输入的标签。','입력 중인 태그를 추가하거나 지워 주세요.'))
+  $('recapHint').scrollIntoView?.({block:'nearest'})
+  return
+ }
+ recap.close()
+ pageJ(true,d,h)
+ $('rangeTitle').scrollIntoView?.({block:'start'})
+}
+function showRecap(d,missingOnly=false){
+ const t=now(),today=d===day(t),{slots,best,sum,total}=recapData(d,t)
+ txt('recapTitle',today?T('今日回顾','오늘 돌아보기'):T('当日回顾','하루 돌아보기'))
+ txt('recapDate',d+' · '+T('北京时间','서울 시간')+(today?' '+hms(t).slice(0,5):''))
+ txt('recorded',T('已计时 ','기록 시간 ')+fmt(total))
+ const bar=$('recapBar'),key=$('recapKey')
+ bar.replaceChildren();key.replaceChildren()
+ for(const [id,label,color] of recapGroups){
+  if(!sum[id])continue
+  const range=document.createElement('span'),item=document.createElement('span'),time=document.createElement('b')
+  range.style.flex=String(sum[id]);range.style.background=color;bar.append(range)
+  item.style.cssText='--mark:'+color;time.textContent=fmt(sum[id]);item.append(label,time);key.append(item)
+ }
+ bar.hidden=key.hidden=!total
+ $('bestTask').hidden=!best
+ txt('bestName',best?.[0]||'');txt('bestTime',best?fmt(best[1]):'')
+ txt('splitHint',total?T('按实际时段拆分跨天计时，周图仍按完成日统计。','자정을 넘긴 기록은 날짜별로 나누며 주간 그래프는 종료일 기준입니다.'):T('还没有计时，手写日记也会显示在这里。','타이머 기록이 없어도 작성한 메모를 볼 수 있어요.'))
+ const count=slots.filter(x=>x.missing).length
+ if(!count)missingOnly=false
+ const filter=$('missing')
+ filter.hidden=!count
+ filter.setAttribute('aria-pressed',String(missingOnly))
+ txt('missing',missingOnly?T('显示全部','모두 보기'):T('可补记 · ','메모 추가 · ')+count)
+ filter.onclick=()=>showRecap(d,!missingOnly)
+ $('recapRefresh').onclick=()=>showRecap(d,missingOnly)
+ const list=$('recapSlots')
+ list.replaceChildren()
+ txt('slotsTitle',T('按时段回看','시간대별 보기'))
+ txt('recapHint',missingOnly?T('这些时段有专注记录，还没写日记。','집중이 끝나고 메모가 없는 구간만 표시합니다.'):slots.length?'':T('当天没有记录，点下方进入日记补写。','기록이 없습니다. 아래에서 일기를 작성하세요.'))
+ for(const {h,o,current,written,summary,names,missing} of slots){
+  if(missingOnly&&!missing)continue
+  const row=document.createElement('button'),time=document.createElement('strong'),tag=document.createElement('em')
+  row.className='recapRow';row.onclick=()=>reviewSlot(d,h)
+  time.textContent=slotName(h)+(current?T(' · 现在',' · 지금'):'')
+  tag.textContent=written?T('已记录','메모 있음'):missing?T('补记','메모 추가'):o.rows.some(r=>r.live)?T('计时中','진행 중'):current?T('写日记','일기 쓰기'):T('查看','보기')
+  tag.className=missing?'blank':''
+  row.append(time,tag)
+  const title=document.createElement('span')
+  title.className='recapText'
+  title.textContent=names.slice(0,2).join(' / ')+(names.length>2?' +'+(names.length-2):'')||summary||T('记下此刻在做的事','지금 하는 일을 기록해 보세요')
+  row.append(title)
+  const details=recapGroups.filter(([id])=>o[id]>0).map(([id,label])=>label+' '+fmt(o[id]))
+  if(details.length){const sums=document.createElement('small');sums.textContent=details.join(' · ');row.append(sums)}
+  if(names.length&&summary){const desc=document.createElement('small');desc.textContent=summary;row.append(desc)}
+  list.append(row)
+ }
+ if(!slots.length)button(list,T('写日记','일기 쓰기'),()=>reviewSlot(d,chosenHour()),'dark')
+ if(!recap.open){recap.showModal();recap.scrollTop=0}
+}
+txt('recapLabel',T('回顾','요약'))
+txt('recapLink',T('按时段查看','시간대별 보기'))
+txt('recapRefresh',T('刷新','새로고침'))
+txt('bestLabel',T('专注最多','최다 집중'))
+$('recapClose').setAttribute('aria-label',T('关闭回顾','닫기'))
+$('recapClose').onclick=()=>recap.close()
+$('openRecap').onclick=()=>showRecap($('date').value)
+$('diaryRecap').onclick=()=>showRecap(getDate())
+function pageJ(open,date,selectedHour){
  if(unsaved||(date&&failed))return
  $('journal').hidden=!open;document.querySelector('article').hidden=open
  $('timerTab').className=open?'':'on';$('diaryTab').className=open?'on':''
  $('timerTab').setAttribute('aria-pressed',String(!open));$('diaryTab').setAttribute('aria-pressed',String(open))
  txt('timerLabel',open&&s.run?$('time').textContent:T('专注计时','집중 타이머'))
  history.replaceState(null,'',location.pathname+location.search+(open?'#journal':''))
- if(open){if(date)browseDay(date);else showNow()}
+ if(open){
+  if(selectedHour!=null)selectTime(atHour(date,selectedHour),false)
+  else if(date)browseDay(date)
+  else showNow()
+ }
  else{historyView();tick()}
 }
 function shiftJ(n){
@@ -2464,7 +2638,7 @@ $('jd').onchange=()=>viewDate(getDate());$('prev').onclick=()=>viewDate(shiftJ(-
 $('timerTab').onclick=()=>pageJ(false);$('diaryTab').onclick=()=>pageJ(true)
 $('lang').onclick=()=>{if(!unsaved&&!dirty&&!failed)location.href=location.pathname+(ko?'?lang=zh':'?lang=ko')+location.hash}
 window.addEventListener('beforeunload',e=>{if(unsaved){e.preventDefault();e.returnValue=''}},{signal})
-canPull=()=>!monthBox.open&&!$('newTag').value.trim()&&panelTasks.hidden&&!unsaved&&!$('dlg').open&&!document.activeElement?.matches('input,textarea,select')
+canPull=()=>!recap.open&&!monthBox.open&&!$('newTag').value.trim()&&panelTasks.hidden&&!unsaved&&!$('dlg').open&&!document.activeElement?.matches('input,textarea,select')
 refreshView=()=>{
  raw=localStorage.getItem(key);s=raw?JSON.parse(raw):{rows:[],run:null}
  render();loadJ()
