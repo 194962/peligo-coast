@@ -671,6 +671,50 @@ header #cloudStatus{grid-column:2;margin:0;line-height:1.6;font-size:12px}
  #diaryRecap #dayFocus{font-size:12px}
  #bestTask{font-size:12px}
 }
+
+/* The rail and the slot picker navigate the same diary entries. */
+#dayViews{display:flex;background:#eff3ef;border-radius:13px;margin:14px 0 5px;padding:4px;gap:3px}
+#journal #dayViews button{flex:1;min-height:40px;padding:6px;border:0;border-radius:10px;box-shadow:none;color:#536d63;background:none;font-size:14px}
+#journal #dayViews button[aria-pressed=true]{background:#fff;color:var(--pine);box-shadow:0 1px 4px #153e3017;font-weight:700}
+#dayRail{max-height:clamp(234px,49vh,540px);overflow:auto;scrollbar-width:thin;font-variant-numeric:tabular-nums;margin:7px 0 11px;padding:3px 0}
+#journal .railRow{--tint:#e2f3e9;--accent:#21634f;position:relative;display:grid;width:100%;grid-template-columns:41px 30px minmax(0,1fr) 10px;gap:9px;align-items:center;text-align:left;padding:11px 4px 11px 0;min-height:64px;color:var(--ink);background:transparent;box-shadow:none;border:0;border-radius:12px;line-height:1.45;white-space:normal}
+#journal .railRow:before{content:'';position:absolute;left:64px;top:0;bottom:0;width:2px;background:#e1ebe4}
+#journal .railRow:first-child:before{top:50%}
+#journal .railRow:last-child:before{bottom:50%}
+#journal .railRow:after{content:'›';font:20px/1 Arial;color:#709285}
+#journal .railRow:focus-visible{outline:2px solid var(--pine);outline-offset:-2px}
+.railRow time{text-align:right;font-size:13px;font-weight:650;letter-spacing:-.02em}
+.railRow small{display:block;color:#526e65;font-weight:450;font-size:12px;line-height:1.55}
+.railRow time small{margin-top:1px}
+.railRow i{position:relative;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--tint);color:var(--accent);box-shadow:0 0 0 3px white}
+.railRow i:before{content:'';width:11px;height:6px;border:solid currentColor;border-width:0 0 2px 2px;transform:translateY(-2px) rotate(-45deg)}
+.railRow b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:650;font-size:15px;letter-spacing:normal}
+.railRow span{overflow-wrap:anywhere;min-width:0}
+.railRow span small{margin-top:3px}
+#journal .railRow.I{--accent:#a74d20;--tint:#fcead9}
+.railRow.I i:before{width:5px;height:11px;border-width:0 3px;transform:none}
+#journal .railRow.B{--accent:#386b91;--tint:#e2effa}
+.railRow.B i:before{width:12px;height:12px;border:0;border-radius:50%;box-shadow:-4px 3px 0 currentColor;transform:translate(2px,-2px)}
+#journal .railRow.note{--accent:#665488;--tint:#f0eaf9}
+#journal .railRow.ahead{border:1px dashed #d7e3db;margin:3px 0}
+#journal .railRow[aria-current=true]{box-shadow:inset -3px 0 #43806b;background:#f1f8f4}
+.railRow.note i:before{width:10px;height:13px;border-width:1.5px;border-radius:2px;transform:none;background:linear-gradient(currentColor,currentColor) center 4px/6px 1px no-repeat,linear-gradient(currentColor,currentColor) center 8px/6px 1px no-repeat}
+#journal .railRow.incomplete{--accent:#607772;--tint:#edf0ef}
+.railRow.incomplete i:before,.railRow.pending i:before{width:11px;height:11px;border:2px dotted currentColor;border-radius:50%;transform:none}
+#journal .railRow.live,#journal .railRow.present{background:#f2f8f3}
+#journal .railRow.present{min-height:48px;color:var(--pine)}
+.railRow.present b{font-size:14px}
+.railRow.present i,.railRow.live i{box-shadow:none}
+.railRow.present i:before,.railRow.live i:before{width:10px;height:10px;background:var(--accent);border:none;border-radius:50%;transform:none;box-shadow:0 0 0 4px #ffffffa6}
+#bestTask{align-items:baseline;gap:12px}
+#bestRows{min-width:0;flex:1;counter-reset:place}
+.rankRow{display:flex;gap:7px;align-items:baseline;line-height:1.6;counter-increment:place}
+.rankRow:before{content:counter(place);color:#366957;background:#dfede1;border-radius:6px;min-width:18px;text-align:center;font-weight:650;font-size:12px}
+.rankRow strong{flex:1;overflow-wrap:anywhere;font-weight:620;letter-spacing:normal;font-size:14px}
+.rankRow span{font-weight:600;white-space:nowrap}
+#moreRanks .rankRow{padding-top:5px}
+@media(hover:hover){#journal .railRow:hover{background:#f2f8f3}}
+@media(max-width:370px){#journal .railRow{gap:6px}#journal .railRow:before{left:61px}#bestTask{display:block}#bestLabel{display:block;margin-bottom:4px}}
 </style>
 <p role="status" id="backupMsg"></p>
 <nav id="tabs"><button id="timerTab"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 9v4l3 2M10 1h4m4 5 2-2"/></svg><span id="timerLabel"></span></button><button id="diaryTab"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4a2 2 0 0 1 2-2h14v20H6a2 2 0 0 1-2-2zm0 16a2 2 0 0 1 2-2h14M9 2v16m3-11h5m-5 4h3"/></svg><span id="diaryLabel"></span></button><button id="mini" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="2.5" width="18" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="8" y="9" width="9" height="6" rx="1.5" fill="currentColor"/></svg><span id="miniText"></span></button></nav>
@@ -682,7 +726,10 @@ header #cloudStatus{grid-column:2;margin:0;line-height:1.6;font-size:12px}
  <div class="calendarBar"><button id="monthPrev">‹</button><strong id="monthTitle" aria-live="polite"></strong><button id="monthNext">›</button></div>
  <div id="monthNames" aria-hidden="true"></div><div id="monthDays"></div>
  <div class="calendarKey"><span><span class="flowMark"></span><span id="flowLegend"></span></span><span><span class="noteMark"></span><span id="noteLegend"></span></span><button id="monthNow"></button></div>
-</dialog><button id="diaryRecap" aria-haspopup="dialog"><span id="dayFocus"></span><span id="recapLabel"></span></button><div id="strip"></div><div class="row spread"><small id="progress"></small><button id="jumpTimer" class="tiny" hidden></button></div><div id="daily" class="muted"></div>
+</dialog><button id="diaryRecap" aria-haspopup="dialog"><span id="dayFocus"></span><span id="recapLabel"></span></button>
+<div id="dayViews" role="group" aria-labelledby="diaryLabel"><button id="railTab" aria-controls="dayRail" aria-pressed="true"></button><button id="slotTab" aria-controls="strip" aria-pressed="false"></button></div>
+<div id="dayRail" role="group" aria-labelledby="railTab"></div>
+<div id="strip" hidden></div><div class="row spread"><small id="progress"></small><button id="jumpTimer" class="tiny" hidden></button></div><div id="daily" class="muted"></div>
 <div class="row journalExport" style="margin-top:14px"><button id="exportJ" class="grow"></button><button id="exportAll" class="grow"></button></div></section>
 <section><div class="row spread"><h2 id="rangeTitle"></h2><small id="saved" role="status"></small></div>
 <div id="notePreview" hidden role="group" aria-labelledby="noteTitle">
@@ -726,7 +773,7 @@ header #cloudStatus{grid-column:2;margin:0;line-height:1.6;font-size:12px}
   <div id="breakdown">
    <div class="recapHead"><span id="recorded"></span><button id="recapRefresh"></button></div>
    <div id="recapBar" aria-hidden="true"></div><div id="recapKey"></div>
-   <div id="bestTask"><span id="bestLabel"></span><strong id="bestName"></strong><span id="bestTime"></span></div>
+   <div id="bestTask"><span id="bestLabel"></span><div id="bestRows"><div class="rankRow"><strong id="bestName"></strong><span id="bestTime"></span></div><div id="moreRanks"></div></div></div>
   </div>
   <small id="splitHint"></small>
   <div class="recapHead"><h3 id="slotsTitle"></h3><button id="missing" aria-pressed="false" aria-controls="recapSlots"></button></div>
@@ -744,11 +791,11 @@ header #cloudStatus{grid-column:2;margin:0;line-height:1.6;font-size:12px}
 <!-- web only -->
 <dialog id="apkBox" aria-labelledby="apkTitle">
 <div class="row spread"><h2 id="apkTitle">Peligo · Android</h2><button id="apkClose" aria-label="关闭">×</button></div>
-<div id="apkVersion">v1.15.0　·　Android 8.0+　·　89 KB</div>
+<div id="apkVersion">v1.16.0　·　Android 8.0+　·　93 KB</div>
 <p id="apkDesc"></p>
-<a class="primary" id="apkLink" download="Peligo-1.15.0.apk" href="./Peligo-1.15.0.apk"></a>
+<a class="primary" id="apkLink" download="Peligo-1.16.0.apk" href="./Peligo-1.16.0.apk"></a>
 <p id="apkHelp" class="muted"></p><p class="highlight" id="apkTransfer"></p>
-<details><summary>SHA-256</summary><code>8288e28878c7d55385de266638d19d273d4a86351f1047c690fa0186b055e0c6</code></details>
+<details><summary>SHA-256</summary><code>24fc224b1537deb72a0e80229111c76bf2e9666f196231d6eddc7693b1388912</code></details>
 </dialog>
 <!-- end web -->
 <noscript>请启用 JavaScript / JavaScript를 켜주세요.</noscript>
@@ -2244,7 +2291,8 @@ function overlapJ(d,h,t,index){
  const rows=[...((index||closedIndex()).get(key)||[])]
  if(!index&&s.run&&s.run.start<b&&t>=a){
   const r=liveTimer(t)
-  if(r.end>a||r.start===a)rows.push({...r,start:Math.max(a,r.start),end:Math.min(b,r.end),live:r.end<b,
+  // At the exact boundary the new live slice exists, even before its first full second.
+  if(r.end>a||r.start===a||(t===a&&deadline(s.run)>a))rows.push({...r,start:Math.max(a,r.start),end:Math.min(b,r.end),live:r.end<b,
    boundary:r.end>=b,category:r.kind==='I'?ledgerNames[1]:T('待结算','진행 중')})
  }
  const sum={F:0,I:0,B:0,valid:0,pending:0,incomplete:0},parts=[]
@@ -2289,8 +2337,101 @@ function brief(e){
 }
 let dayValid=0,dayPaused=0,livePaused=0
 function showDay(valid,paused){txt('dayFocus',T('有效专注 ','유효 집중 ')+fmt(valid)+T('  ·  暂停 ','  ·  정지 ')+fmt(paused))}
-function timeline(){
- const strip=$('strip'),left=strip.scrollLeft,counts=new Map(),d=getDate(),t=now()
+const rail=$('dayRail')
+let currentMark,liveDetail,railHere,selectedNote
+txt('railTab',T('时间轴','타임라인'))
+txt('slotTab',T('按时段','시간대별'))
+function alignDiary(){
+ const strip=$('strip')
+ if(rail.hidden){
+  const picked=strip.querySelector('.picked')
+  if(picked)strip.scrollLeft=picked.offsetLeft-strip.offsetLeft
+ }else if(railHere){
+  rail.scrollTop=railHere.offsetTop-rail.offsetTop-(rail.clientHeight-railHere.offsetHeight)/2
+ }else rail.scrollTop=0
+}
+function dayView(slots){
+ rail.hidden=slots;$('strip').hidden=!slots
+ $('railTab').setAttribute('aria-pressed',String(!slots))
+ $('slotTab').setAttribute('aria-pressed',String(slots))
+ alignDiary()
+}
+$('railTab').onclick=()=>dayView(false)
+$('slotTab').onclick=()=>dayView(true)
+function draftBlocked(){
+ const tag=$('newTag').value.trim()
+ if(!unsaved&&!failed&&!tag)return false
+ const field=unsaved||failed?$('saveJ'):$('newTag')
+ field.scrollIntoView?.({block:'center'});field.focus()
+ return true
+}
+function selectDiaryHour(h,jump){
+ if(draftBlocked())return
+ followDiary=false;hourJ=h;loadJ()
+ if(jump)$('rangeTitle').scrollIntoView?.({block:'start'})
+}
+function railRow(h,kind,start,end,name,info){
+ const row=document.createElement('button'),time=document.createElement('time'),until=document.createElement('small')
+ const icon=document.createElement('i'),body=document.createElement('span'),title=document.createElement('b'),detail=document.createElement('small')
+ row.className='railRow '+kind
+ row.onclick=()=>selectDiaryHour(h,true)
+ icon.setAttribute('aria-hidden','true')
+ time.textContent=start
+ if(end){until.textContent=end;time.append(until)}
+ title.textContent=name;body.append(title)
+ if(info){detail.textContent=info;body.append(detail)}
+ row.append(time,icon,body);rail.append(row)
+ if(hourJ===h&&!railHere)railHere=row
+ return {row,time,detail,title}
+}
+function railTick(t){
+ if(currentMark)currentMark.textContent=hms(t).slice(0,5)
+ if(liveDetail)liveDetail(t)
+}
+// Keep the time slices linked to the original two-hour notes. A boundary is not a completion.
+function renderRail(slots,t,editing){
+ // Updating an existing note must not recreate an entire day's buttons on each keystroke.
+ if(editing&&selectedNote&&hasJ(entry)){
+  selectedNote.textContent=brief(entry)
+  return
+ }
+ const scroll=rail.scrollTop
+ rail.replaceChildren();railHere=currentMark=liveDetail=selectedNote=null
+ let prior
+ for(const {h,e,o,current} of slots){
+  if(hasJ(e)){
+   const ahead=o.a>t
+   const note=railRow(h,ahead?'note ahead':'note',pad(h)+':00',pad(h+2)+':00',brief(e),ahead?T('提前记录','미리 쓴 메모'):T('时段日记','시간대 일기'))
+   if(hourJ===h)selectedNote=note.title
+  }
+  for(const r of o.rows.slice().sort((a,b)=>a.start-b.start)){
+   const split=prior?.boundary&&prior.end===r.start&&prior.id===r.id&&prior.kind===r.kind
+   const state=r.kind!=='F'?r.kind:r.category===ledgerNames[0]?'valid':r.category===ledgerNames[2]?'incomplete':'pending'
+   const status=r.live?T('进行中','진행 중'):state==='valid'?'':state==='pending'?T('待结算','진행 중'):state==='incomplete'?T('未完成','미완료'):''
+   const label=[flowLabel(r),status,split?T('接上段','이어짐'):r.boundary?T('跨时段','다음 구간 계속'):''].filter(Boolean)
+   const info=end=>[...label,r.live?fmt(end-r.start):weekDuration(end-r.start),r.project].filter(Boolean).join(' · ')
+   const end=r.live?T('现在','현재'):r.end===o.b&&h===22?'24:00':hms(r.end).slice(0,5)
+   const title=r.kind==='I'&&r.name===flowLabel(r)?r.original:flowName(r)
+   const item=railRow(h,state+(r.live?' live':''),hms(r.start).slice(0,5),end,title||flowLabel(r),info(r.end))
+   item.row.title=flowTime(r,o.b)+' · '+flowName(r)
+   if(r.live){
+    if(hourJ===h)railHere=item.row
+    liveDetail=at=>{item.detail.textContent=info(Math.min(at,deadline(r)))}
+   }
+   prior=r
+  }
+  if(current&&!liveDetail){
+   const nowRow=railRow(h,'present',hms(t).slice(0,5),'',hasJ(e)?T('现在 · 查看日记','지금 · 일기 보기'):T('现在 · 写一笔','지금 · 일기 쓰기'),'')
+   currentMark=nowRow.time
+   if(hourJ===h)railHere=nowRow.row
+  }
+ }
+ if(!rail.firstChild)railRow(hourJ,'note',pad(hourJ)+':00',pad(hourJ+2)+':00',T('写一笔日记','일기 쓰기'),T('切到「按时段」可选其他时间','시간대별로 다른 시간 선택'))
+ if(railHere&&!followDiary)railHere.setAttribute('aria-current','true')
+ rail.scrollTop=scroll
+}
+function timeline(editing=false){
+ const strip=$('strip'),left=strip.scrollLeft,counts=new Map(),d=getDate(),t=now(),slots=[]
  let total=0,tracked=0,valid=0,paused=0
  strip.replaceChildren()
  for(const h of slotsJ){
@@ -2305,10 +2446,12 @@ function timeline(){
   line.textContent=(current?'● ':'')+(hasJ(e)?'✓ ':'')+(brief(e)||names.join(' / ')||(hasJ(e)?T('已记录','기록됨'):current?T('当前时段','현재'):t<o.a?T('未开始','시작 전'):T('待补记','미기록')))
   b.append(time,line);b.className=hourJ===h?'picked':o.rows.length?'hasFlow':''
   b.setAttribute('aria-pressed',String(h===hourJ))
-  b.onclick=()=>{if(!unsaved){followDiary=false;hourJ=h;loadJ()}}
+  slots.push({h,e,o,current})
+  b.onclick=()=>selectDiaryHour(h,false)
   strip.append(b)
  }
  strip.scrollLeft=left
+ renderRail(slots,t,editing)
  dayValid=valid;dayPaused=paused;livePaused=pausedToday(t);showDay(valid,paused)
 
  txt('progress',T('自动记录 ','자동 ')+tracked+T(' 个时段 · 已补记 ','개 · 메모 ')+total+T(' 个时段','개'))
@@ -2404,7 +2547,7 @@ function writeJ(explicit=false){
   unsaved=false
  }catch{unsaved=true}
  diaryFeedback()
- if(!unsaved)timeline()
+ if(!unsaved)timeline(true)
 }
 function selectTime(at,automatic){
  followDiary=automatic
@@ -2413,7 +2556,7 @@ function selectTime(at,automatic){
  loadJ()
 }
 function showNow(){
- if(!unsaved)selectTime(now(),true)
+ if(!draftBlocked())selectTime(now(),true)
 }
 function pausedToday(t){
  if(!s.run?.other)return 0
@@ -2430,6 +2573,7 @@ function refreshJournal(force=false){
  }
  if(force||slot!==lastSlot){timeline();lastSlot=slot;if(monthBox.open)showMonth(monthStart)}
  if(s.run?.other)showDay(dayValid,dayPaused+pausedToday(t)-livePaused)
+ railTick(t)
  if(force||s.run)summaryJ()
 }
 function loadJ(){
@@ -2441,7 +2585,7 @@ function loadJ(){
  fieldsJ.forEach(f=>$(f).value=entry[f]||'')
  $('newTag').value='';txt('rangeTitle',slotName(hourJ));diaryFeedback()
  timeline();tagView();summaryJ()
- let el=$('strip').querySelector('.picked');$('strip').scrollLeft=el.offsetLeft-$('strip').offsetLeft
+ alignDiary()
 }
 // Month markers read the existing two-hour slots. Browsing never writes an entry.
 let monthStart
@@ -2452,7 +2596,7 @@ for(const label of weekdays){
  $('monthNames').append(el)
 }
 function browseDay(d){
- if(unsaved||failed)return
+ if(draftBlocked())return
  const index=timerIndex(now())
  const latestHour=predicate=>slotsJ.filter(h=>predicate(h)).at(-1)
  const note=latestHour(h=>hasJ(readJ(d,h)))
@@ -2516,14 +2660,16 @@ function recapData(d,t){
    const name=row.original||row.name
    if(name)names.add(name)
    if(row.kind==='F'&&row.category===ledgerNames[0]&&row.end>row.start){
-    tasks.set(name,(tasks.get(name)||0)+row.end-row.start)
+    const project=row.project||'',key=JSON.stringify([project,name])
+    if(!tasks.has(key))tasks.set(key,{name:[name,project].filter(Boolean).join(' · '),ms:0})
+    tasks.get(key).ms+=row.end-row.start
    }
   }
   for(const [key] of recapGroups)sum[key]+=o[key]
   slots.push({h,o,current,written,summary:brief(note),names:[...names],missing:!written&&(o.valid+o.incomplete)>0})
  }
- const best=[...tasks].sort((a,b)=>b[1]-a[1])[0]
- return {slots,best,sum,total:Object.values(sum).reduce((a,b)=>a+b,0)}
+ const top=[...tasks.values()].sort((a,b)=>b.ms-a.ms).slice(0,3)
+ return {slots,top,sum,total:Object.values(sum).reduce((a,b)=>a+b,0)}
 }
 function reviewSlot(d,h){
  if(unsaved||failed||$('newTag').value.trim()){
@@ -2536,7 +2682,7 @@ function reviewSlot(d,h){
  $('rangeTitle').scrollIntoView?.({block:'start'})
 }
 function showRecap(d,missingOnly=false){
- const t=now(),today=d===day(t),{slots,best,sum,total}=recapData(d,t)
+ const t=now(),today=d===day(t),{slots,top,sum,total}=recapData(d,t)
  txt('recapTitle',today?T('今日回顾','오늘 돌아보기'):T('当日回顾','하루 돌아보기'))
  txt('recapDate',d+' · '+T('北京时间','서울 시간')+(today?' '+hms(t).slice(0,5):''))
  txt('recorded',T('已计时 ','기록 시간 ')+fmt(total))
@@ -2549,8 +2695,14 @@ function showRecap(d,missingOnly=false){
   item.style.cssText='--mark:'+color;time.textContent=fmt(sum[id]);item.append(label,time);key.append(item)
  }
  bar.hidden=key.hidden=!total
- $('bestTask').hidden=!best
- txt('bestName',best?.[0]||'');txt('bestTime',best?fmt(best[1]):'')
+ $('bestTask').hidden=!top.length
+ txt('bestName',top[0]?.name||'');txt('bestTime',top.length?fmt(top[0].ms):'')
+ $('moreRanks').replaceChildren()
+ for(const task of top.slice(1)){
+  const row=document.createElement('div'),name=document.createElement('strong'),time=document.createElement('span')
+  row.className='rankRow';name.textContent=task.name;time.textContent=fmt(task.ms)
+  row.append(name,time);$('moreRanks').append(row)
+ }
  txt('splitHint',total?T('按实际时段拆分跨天计时，周图仍按完成日统计。','자정을 넘긴 기록은 날짜별로 나누며 주간 그래프는 종료일 기준입니다.'):T('还没有计时，手写日记也会显示在这里。','타이머 기록이 없어도 작성한 메모를 볼 수 있어요.'))
  const count=slots.filter(x=>x.missing).length
  if(!count)missingOnly=false
@@ -2587,13 +2739,13 @@ function showRecap(d,missingOnly=false){
 txt('recapLabel',T('回顾','요약'))
 txt('recapLink',T('按时段查看','시간대별 보기'))
 txt('recapRefresh',T('刷新','새로고침'))
-txt('bestLabel',T('专注最多','최다 집중'))
+txt('bestLabel',T('专注排行','집중 순위'))
 $('recapClose').setAttribute('aria-label',T('关闭回顾','닫기'))
 $('recapClose').onclick=()=>recap.close()
 $('openRecap').onclick=()=>showRecap($('date').value)
 $('diaryRecap').onclick=()=>showRecap(getDate())
 function pageJ(open,date,selectedHour){
- if(unsaved||(date&&failed))return
+ if((!$('journal').hidden&&draftBlocked())||unsaved||(date&&failed))return
  $('journal').hidden=!open;document.querySelector('article').hidden=open
  $('timerTab').className=open?'':'on';$('diaryTab').className=open?'on':''
  $('timerTab').setAttribute('aria-pressed',String(!open));$('diaryTab').setAttribute('aria-pressed',String(open))
@@ -2632,8 +2784,11 @@ fieldsJ.forEach(f=>$(f).oninput=writeJ)
 $('saveJ').onclick=()=>{if($('newTag').value.trim())$('plus').click();writeJ(true)}
 $('exportJ').onclick=()=>exportJ(false);$('exportAll').onclick=()=>exportJ(true)
 $('jd').value=day(now());let lastDay=getDate()
-$('jumpTimer').onclick=()=>{if(!unsaved){if(s.run)showNow();else if(s.rows.length)selectTime(s.rows.reduce((at,r)=>Math.max(at,r.end-1),0),false)}}
-function viewDate(d){followDiary=false;$('jd').value=unsaved||!d?lastDay:d;if(!unsaved){lastDay=getDate();loadJ()}}
+$('jumpTimer').onclick=()=>{if(!draftBlocked()){if(s.run)showNow();else if(s.rows.length)selectTime(s.rows.reduce((at,r)=>Math.max(at,r.end-1),0),false)}}
+function viewDate(d){
+ if(!d||draftBlocked()){$('jd').value=lastDay;return}
+ followDiary=false;$('jd').value=lastDay=d;loadJ()
+}
 $('jd').onchange=()=>viewDate(getDate());$('prev').onclick=()=>viewDate(shiftJ(-1));$('next').onclick=()=>viewDate(shiftJ(1));$('today').onclick=showNow
 $('timerTab').onclick=()=>pageJ(false);$('diaryTab').onclick=()=>pageJ(true)
 $('lang').onclick=()=>{if(!unsaved&&!dirty&&!failed)location.href=location.pathname+(ko?'?lang=zh':'?lang=ko')+location.hash}
